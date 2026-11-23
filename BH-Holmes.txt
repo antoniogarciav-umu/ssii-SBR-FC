@@ -1,0 +1,6 @@
+3
+LlW, FC=1
+LlG, FC=1
+S, FC=0.5
+Objetivo
+R

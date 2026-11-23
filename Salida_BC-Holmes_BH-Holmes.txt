@@ -1,0 +1,23 @@
+Base de Conocimiento: BC-Holmes.txt
+Base de Hechos: BH-Holmes.txt
+Objetivo: R
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: R
+R3 (regla activada)  [Si A Entonces R, FC=0.99]
+    Meta: A
+    R1 (regla activada)  [Si LlW Entonces A, FC=0.5]
+        Hecho en BH: LlW, FC=1
+      Caso 3: A, FC=0.5 * max{0,1} = 0.5
+    R2 (regla activada)  [Si LlG y S Entonces A, FC=0.9]
+        Hecho en BH: LlG, FC=1
+        Hecho en BH: S, FC=0.5
+      Caso 1 (conjuncion, min): FC(LlG)=1, FC(S)=0.5 -> 0.5
+      Caso 3: A, FC=0.9 * max{0,0.5} = 0.45
+      Caso 2: A, acumulando 0.5 y 0.45 -> FC=0.725
+    A, FC=0.725
+  Caso 3: R, FC=0.99 * max{0,0.725} = 0.7177
+R, FC=0.7177
+
+--- Resultado ---
+Objetivo, FC=0.7177

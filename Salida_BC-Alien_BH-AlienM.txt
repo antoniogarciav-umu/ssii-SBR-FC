@@ -1,0 +1,23 @@
+Base de Conocimiento: BC-Alien.txt
+Base de Hechos: BH-AlienM.txt
+Objetivo: M
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: M
+R1 (regla activada)  [Si T y P Entonces M, FC=0.9]
+    Meta: T
+    R3 (regla activada)  [Si C Entonces T, FC=1]
+        Hecho en BH: C, FC=0.6
+      Caso 3: T, FC=1 * max{0,0.6} = 0.6
+    R4 (regla activada)  [Si H Entonces T, FC=-0.4]
+        Hecho en BH: H, FC=0.5
+      Caso 3: T, FC=-0.4 * max{0,0.5} = -0.2
+      Caso 2: T, acumulando 0.6 y -0.2 -> FC=0.5
+    T, FC=0.5
+    Hecho en BH: P, FC=0.6
+  Caso 1 (conjuncion, min): FC(T)=0.5, FC(P)=0.6 -> 0.5
+  Caso 3: M, FC=0.9 * max{0,0.5} = 0.45
+M, FC=0.45
+
+--- Resultado ---
+Objetivo, FC=0.45

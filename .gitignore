@@ -1,0 +1,15 @@
+# Ejecutables
+*.exe
+*.out
+*.o
+*.obj
+
+# Archivos de compilación
+bin/
+obj/
+
+# Archivos temporales
+*.log
+
+# Configuración local del IDE
+*.layout
