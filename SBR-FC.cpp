@@ -115,6 +115,26 @@ static string indent(int prof) {
     return string(prof * 4, ' ');
 }
 
+// Normaliza una linea de la BC o de la BH para aceptar pequenas variaciones
+// de formato: tabuladores como espacios y espacios alrededor de '='
+// ("FC = 0.5" -> "FC=0.5").
+static string normalizar(const string& s) {
+    string r;
+    for (size_t i = 0; i < s.size(); i++) {
+        char c = (s[i] == '\t') ? ' ' : s[i];
+        if (c == '=') {
+            while (!r.empty() && r.back() == ' ')
+                r.pop_back();
+            r += '=';
+            while (i + 1 < s.size() && (s[i + 1] == ' ' || s[i + 1] == '\t'))
+                i++;
+        } else {
+            r += c;
+        }
+    }
+    return r;
+}
+
 // Lee "FC=numero" al final de un texto. Devuelve false si no esta
 // o si el valor no esta en [-1, 1]. En pos deja donde empieza "FC=".
 static bool leerFC(const string& txt, double& fc, size_t& pos) {
@@ -124,7 +144,9 @@ static bool leerFC(const string& txt, double& fc, size_t& pos) {
         return false;
 
     try {
-        fc = stod(trim(txt.substr(pos + 3)));
+        string num = trim(txt.substr(pos + 3));
+        replace(num.begin(), num.end(), ',', '.');   // admite coma decimal (0,5)
+        fc = stod(num);
     } catch (...) {
         return false;
     }
@@ -204,7 +226,10 @@ static bool leerBC(const string& fichero) {
             continue;
 
         // Ri: Si <antecedente> Entonces <consecuente>, FC=<n>
+        linea = normalizar(linea);
         size_t dp = linea.find(':');
+        if (dp != string::npos)
+            linea.insert(dp + 1, " ");                 // admite "R1:Si ..." sin espacio
         string l  = minus_(linea);
         size_t si = l.find(" si ", dp == string::npos ? 0 : dp);
         size_t en = l.find(" entonces ");
@@ -261,7 +286,7 @@ static bool leerBH(const string& fichero) {
     string linea;
     int leidos = 0;
     while (leidos < n && getline(f, linea)) {
-        linea = trim(linea);
+        linea = normalizar(trim(linea));
         if (linea.empty())
             continue;
 
