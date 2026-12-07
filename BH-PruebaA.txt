@@ -1,0 +1,11 @@
+8
+lluvia, FC=0.3
+vientoFuerte, FC=0.5
+cieloDespejado, FC=0.4
+buenaForma, FC=0.8
+equipoAdecuado, FC=1
+lesionReciente, FC=0.3
+rutaConocida, FC=0.7
+guiaExperto, FC=-1
+Objetivo
+hacerRuta

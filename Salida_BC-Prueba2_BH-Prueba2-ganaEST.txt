@@ -1,0 +1,21 @@
+Base de Conocimiento: BC-Prueba2.txt
+Base de Hechos: BH-Prueba2-ganaEST.txt
+Objetivo: ganaEST
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: ganaEST
+R1 (regla activada)  [Si arbMod Entonces ganaEST, FC=0.4]
+    Hecho en BH: arbMod, FC=1
+  Caso 3: ganaEST, FC=0.4 * max{0,1} = 0.4
+R4 (regla activada)  [Si publicoEqui Entonces ganaEST, FC=-0.55]
+    Hecho en BH: publicoEqui, FC=0.35
+  Caso 3: ganaEST, FC=-0.55 * max{0,0.35} = -0.1925
+  Caso 2: ganaEST, acumulando 0.4 y -0.1925 -> FC=0.257
+R6 (regla activada)  [Si les2pivEST Entonces ganaEST, FC=-0.6]
+    Hecho en BH: les2pivEST, FC=1
+  Caso 3: ganaEST, FC=-0.6 * max{0,1} = -0.6
+  Caso 2: ganaEST, acumulando 0.257 y -0.6 -> FC=-0.4617
+ganaEST, FC=-0.4617
+
+--- Resultado ---
+Objetivo, FC=-0.4617

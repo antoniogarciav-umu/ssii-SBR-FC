@@ -1,0 +1,23 @@
+Base de Conocimiento: BC-Prueba2.txt
+Base de Hechos: BH-Prueba2-ganaRM.txt
+Objetivo: ganaRM
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: ganaRM
+R2 (regla activada)  [Si arbMod Entonces ganaRM, FC=0.75]
+    Hecho en BH: arbMod, FC=1
+  Caso 3: ganaRM, FC=0.75 * max{0,1} = 0.75
+R3 (regla activada)  [Si publicoMayEST Entonces ganaRM, FC=-0.4]
+    Hecho en BH: publicoMayEST, FC=0.65
+  Caso 3: ganaRM, FC=-0.4 * max{0,0.65} = -0.26
+  Caso 2: ganaRM, acumulando 0.75 y -0.26 -> FC=0.6622
+R5 (regla activada)  [Si les2pivRM y visitanteRM Entonces ganaRM, FC=-0.1]
+    Hecho en BH: les2pivRM, FC=1
+    Hecho en BH: visitanteRM, FC=1
+  Caso 1 (conjuncion, min): FC(les2pivRM)=1, FC(visitanteRM)=1 -> 1
+  Caso 3: ganaRM, FC=-0.1 * max{0,1} = -0.1
+  Caso 2: ganaRM, acumulando 0.6622 y -0.1 -> FC=0.6246
+ganaRM, FC=0.6246
+
+--- Resultado ---
+Objetivo, FC=0.6246

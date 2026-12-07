@@ -1,0 +1,45 @@
+Base de Conocimiento: BC-PruebaA.txt
+Base de Hechos: BH-PruebaA.txt
+Objetivo: hacerRuta
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: hacerRuta
+R6 (regla activada)  [Si malTiempo Entonces hacerRuta, FC=-0.9]
+    Meta: malTiempo
+    R1 (regla activada)  [Si lluvia o vientoFuerte Entonces malTiempo, FC=0.8]
+        Hecho en BH: lluvia, FC=0.3
+        Hecho en BH: vientoFuerte, FC=0.5
+      Caso 1 (disyuncion, max): 0.3, 0.5 -> 0.5
+      Caso 3: malTiempo, FC=0.8 * max{0,0.5} = 0.4
+    R2 (regla activada)  [Si cieloDespejado Entonces malTiempo, FC=-0.7]
+        Hecho en BH: cieloDespejado, FC=0.4
+      Caso 3: malTiempo, FC=-0.7 * max{0,0.4} = -0.28
+      Caso 2: malTiempo, acumulando 0.4 y -0.28 -> FC=0.1667
+    malTiempo, FC=0.1667
+  Caso 3: hacerRuta, FC=-0.9 * max{0,0.1667} = -0.15
+R7 (regla activada)  [Si grupoPreparado y orientacion Entonces hacerRuta, FC=0.8]
+    Meta: grupoPreparado
+    R3 (regla activada)  [Si buenaForma y equipoAdecuado Entonces grupoPreparado, FC=0.9]
+        Hecho en BH: buenaForma, FC=0.8
+        Hecho en BH: equipoAdecuado, FC=1
+      Caso 1 (conjuncion, min): FC(buenaForma)=0.8, FC(equipoAdecuado)=1 -> 0.8
+      Caso 3: grupoPreparado, FC=0.9 * max{0,0.8} = 0.72
+    R4 (regla activada)  [Si lesionReciente Entonces grupoPreparado, FC=-0.6]
+        Hecho en BH: lesionReciente, FC=0.3
+      Caso 3: grupoPreparado, FC=-0.6 * max{0,0.3} = -0.18
+      Caso 2: grupoPreparado, acumulando 0.72 y -0.18 -> FC=0.6585
+    grupoPreparado, FC=0.6585
+    Meta: orientacion
+    R5 (regla activada)  [Si rutaConocida o guiaExperto Entonces orientacion, FC=0.9]
+        Hecho en BH: rutaConocida, FC=0.7
+        Hecho en BH: guiaExperto, FC=-1
+      Caso 1 (disyuncion, max): 0.7, -1 -> 0.7
+      Caso 3: orientacion, FC=0.9 * max{0,0.7} = 0.63
+    orientacion, FC=0.63
+  Caso 1 (conjuncion, min): FC(grupoPreparado)=0.6585, FC(orientacion)=0.63 -> 0.63
+  Caso 3: hacerRuta, FC=0.8 * max{0,0.63} = 0.504
+  Caso 2: hacerRuta, acumulando -0.15 y 0.504 -> FC=0.4165
+hacerRuta, FC=0.4165
+
+--- Resultado ---
+Objetivo, FC=0.4165

@@ -1,0 +1,29 @@
+Base de Conocimiento: prueba1_BC-1.txt
+Base de Hechos: prueba1_BH-1.txt
+Objetivo: h1
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: h1
+R1 (regla activada)  [Si h2 o h3 Entonces h1, FC=0.5]
+    Hecho en BH: h2, FC=0.3
+    Meta: h3
+    R3 (regla activada)  [Si h5 y h6 Entonces h3, FC=0.7]
+        Hecho en BH: h5, FC=0.6
+        Hecho en BH: h6, FC=0.9
+      Caso 1 (conjuncion, min): FC(h5)=0.6, FC(h6)=0.9 -> 0.6
+      Caso 3: h3, FC=0.7 * max{0,0.6} = 0.42
+    R4 (regla activada)  [Si h7 Entonces h3, FC=-0.5]
+        Hecho en BH: h7, FC=0.5
+      Caso 3: h3, FC=-0.5 * max{0,0.5} = -0.25
+      Caso 2: h3, acumulando 0.42 y -0.25 -> FC=0.2267
+    h3, FC=0.2267
+  Caso 1 (disyuncion, max): 0.3, 0.2267 -> 0.3
+  Caso 3: h1, FC=0.5 * max{0,0.3} = 0.15
+R2 (regla activada)  [Si h4 Entonces h1, FC=1]
+    Hecho en BH: h4, FC=0.6
+  Caso 3: h1, FC=1 * max{0,0.6} = 0.6
+  Caso 2: h1, acumulando 0.15 y 0.6 -> FC=0.66
+h1, FC=0.66
+
+--- Resultado ---
+Objetivo, FC=0.66

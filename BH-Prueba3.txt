@@ -1,0 +1,9 @@
+6
+antig2a3, FC=-1
+antigMas3, FC=1
+cond2a3h, FC=1
+condMas3h, FC=-1
+acompanado, FC=-1
+joven, FC=0.4
+Objetivo
+causante

@@ -1,0 +1,41 @@
+Base de Conocimiento: BC-Prueba3.txt
+Base de Hechos: BH-Prueba3.txt
+Objetivo: causante
+
+--- Proceso de inferencia (encadenamiento hacia atras) ---
+Meta: causante
+R5 (regla activada)  [Si experimentado y acompanado Entonces causante, FC=-0.5]
+    Meta: experimentado
+    R1 (regla activada)  [Si antig2a3 Entonces experimentado, FC=0.5]
+        Hecho en BH: antig2a3, FC=-1
+      Caso 3: experimentado, FC=0.5 * max{0,-1} = 0
+    R2 (regla activada)  [Si antigMas3 Entonces experimentado, FC=0.9]
+        Hecho en BH: antigMas3, FC=1
+      Caso 3: experimentado, FC=0.9 * max{0,1} = 0.9
+      Caso 2: experimentado, acumulando 0 y 0.9 -> FC=0.9
+    experimentado, FC=0.9
+    Hecho en BH: acompanado, FC=-1
+  Caso 1 (conjuncion, min): FC(experimentado)=0.9, FC(acompanado)=-1 -> -1
+  Caso 3: causante, FC=-0.5 * max{0,-1} = 0
+R6 (regla activada)  [Si cansado Entonces causante, FC=0.5]
+    Meta: cansado
+    R3 (regla activada)  [Si cond2a3h Entonces cansado, FC=0.5]
+        Hecho en BH: cond2a3h, FC=1
+      Caso 3: cansado, FC=0.5 * max{0,1} = 0.5
+    R4 (regla activada)  [Si condMas3h Entonces cansado, FC=1]
+        Hecho en BH: condMas3h, FC=-1
+      Caso 3: cansado, FC=1 * max{0,-1} = 0
+      Caso 2: cansado, acumulando 0.5 y 0 -> FC=0.5
+    cansado, FC=0.5
+  Caso 3: causante, FC=0.5 * max{0,0.5} = 0.25
+  Caso 2: causante, acumulando 0 y 0.25 -> FC=0.25
+R7 (regla activada)  [Si joven o alcohol Entonces causante, FC=0.7]
+    Hecho en BH: joven, FC=0.4
+    Hecho desconocido: alcohol (sin FC en BH ni reglas) -> FC=0
+  Caso 1 (disyuncion, max): 0.4, 0 -> 0.4
+  Caso 3: causante, FC=0.7 * max{0,0.4} = 0.28
+  Caso 2: causante, acumulando 0.25 y 0.28 -> FC=0.46
+causante, FC=0.46
+
+--- Resultado ---
+Objetivo, FC=0.46

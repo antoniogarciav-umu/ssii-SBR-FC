@@ -1,0 +1,8 @@
+7
+R1: Si antig2a3 Entonces experimentado, FC=0.5
+R2: Si antigMas3 Entonces experimentado, FC=0.9
+R3: Si cond2a3h Entonces cansado, FC=0.5
+R4: Si condMas3h Entonces cansado, FC=1
+R5: Si experimentado y acompanado Entonces causante, FC=-0.5
+R6: Si cansado Entonces causante, FC=0.5
+R7: Si joven o alcohol Entonces causante, FC=0.7

@@ -1,0 +1,8 @@
+7
+R1: Si lluvia o vientoFuerte Entonces malTiempo, FC=0.8
+R2: Si cieloDespejado Entonces malTiempo, FC=-0.7
+R3: Si buenaForma y equipoAdecuado Entonces grupoPreparado, FC=0.9
+R4: Si lesionReciente Entonces grupoPreparado, FC=-0.6
+R5: Si rutaConocida o guiaExperto Entonces orientacion, FC=0.9
+R6: Si malTiempo Entonces hacerRuta, FC=-0.9
+R7: Si grupoPreparado y orientacion Entonces hacerRuta, FC=0.8
